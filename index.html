@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06101d">
+  <title>J.A.R.V.I.S. – Web Assistant</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">PERSONAL DIGITAL ASSISTANT</div>
+        <h1>J.A.R.V.I.S<span>.</span></h1>
+        <p class="subtitle">JUST A RATHER VERY INTELLIGENT SYSTEM</p>
+      </div>
+      <div class="status"><i></i><span id="status">SYSTEM ONLINE</span></div>
+    </header>
+
+    <section class="dashboard">
+      <div class="core-panel panel">
+        <div class="ring ring-one"></div><div class="ring ring-two"></div>
+        <div class="core">
+          <div class="core-dot"></div>
+          <div class="core-label">JARVIS<br><small>READY</small></div>
+        </div>
+        <div class="core-caption">VOICE INTERFACE <span>ACTIVE</span></div>
+      </div>
+      <div class="metrics">
+        <div class="panel metric"><span class="metric-label">LOKALE ZEIT</span><strong id="clock">--:--:--</strong><small id="date">--</small></div>
+        <div class="panel metric"><span class="metric-label">SPRACHE</span><strong>DE-DE</strong><small>Deutsch</small></div>
+        <div class="panel metric"><span class="metric-label">VERBINDUNG</span><strong class="connected">BEREIT</strong><small>Browser-Modus</small></div>
+      </div>
+    </section>
+
+    <section class="assistant panel">
+      <div class="section-head"><div><span class="eyebrow">KOMMUNIKATION</span><h2>Gespräch mit JARVIS</h2></div><button id="clear" class="ghost">VERLAUF LEEREN</button></div>
+      <div id="chat" class="chat" aria-live="polite">
+        <article class="message jarvis"><div class="avatar">J</div><div><b>JARVIS</b><p>System online. Guten Tag. Wie kann ich Ihnen behilflich sein?</p></div></article>
+      </div>
+      <form id="form" class="composer">
+        <input id="prompt" autocomplete="off" placeholder="Schreiben Sie eine Nachricht an JARVIS …" aria-label="Nachricht">
+        <button class="send" type="submit">SENDEN <span>➜</span></button>
+      </form>
+      <div class="actions">
+        <button id="mic" class="mic">🎙 <span>SPRECHEN</span></button>
+        <button data-command="Wie spät ist es?" class="quick">UHRZEIT</button>
+        <button data-command="Öffne YouTube" class="quick">YOUTUBE</button>
+        <button data-command="Hilfe" class="quick">HILFE</button>
+        <label class="voice-toggle"><input id="speechToggle" type="checkbox" checked> Sprachausgabe</label>
+      </div>
+      <p class="hint" id="hint">Tipp: „Öffne Google“, „Suche nach Weltraum“ oder „Wie ist das Datum?“</p>
+    </section>
+    <footer>J.A.R.V.I.S. WEB EDITION <span>•</span> GEHOSTET MIT GITHUB PAGES</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
