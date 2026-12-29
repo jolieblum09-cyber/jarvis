@@ -2,9 +2,17 @@
   "name": "JARVIS ULTIMATE",
   "short_name": "JARVIS",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#06101c",
   "theme_color": "#07111f",
-  "description": "Persönlicher KI-Assistent – Projekt in Entwicklung",
-  "icons": []
+  "description": "Persönlicher Assistent – lokale Grundfunktionen und Projekt in Entwicklung.",
+  "icons": [
+    {
+      "src": "./icons/jarvis.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }

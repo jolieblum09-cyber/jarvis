@@ -1,37 +1,73 @@
-# JARVIS ULTIMATE – erste GitHub-Version
+# JARVIS ULTIMATE – GitHub-Projekt
 
-Diese Version ist ein **Frontend-Prototyp** für das JARVIS-Projekt. Sie enthält:
-- futuristische Oberfläche
-- Texteingabe und einfache lokale Antworten (Datum, Uhrzeit, Begrüßung)
-- Browser-Sprachausgabe
-- optionale Spracheingabe über die Browser-Spracherkennung
-- manuelle Sprachwahl Deutsch/Englisch
-- Profil-Einstellungen für persönliche Anrede und Du/Sie
-- PWA-Grundgerüst für installierbare Web-App-Funktionen
+Dies ist die überarbeitete Frontend-/PWA-Grundlage unseres JARVIS-Projekts. Sie ist bewusst ehrlich als **Prototyp mit lokalen Grundfunktionen** gekennzeichnet.
 
-## Wichtig: Was diese Version noch NICHT kann
-- Keine echte ChatGPT-/LLM-Intelligenz: Es gibt noch kein KI-Backend.
-- Kein verlässliches „Hey JARVIS“ im Hintergrund.
-- Keine garantierte Offline-Spracherkennung. Die Web Speech API ist browser- und geräteabhängig und nutzt häufig Online-Dienste.
-- Keine vollwertige lokale Offline-KI.
-- Noch keine echten getrennten Konten/Benutzerprofile zwischen Geräten.
-- Keine Windows-Steuerung.
+## Bereits enthalten
 
-Diese Funktionen werden in weiteren Entwicklungsstufen ergänzt. API-Schlüssel dürfen niemals in `script.js` oder anderen öffentlich veröffentlichten GitHub-Dateien gespeichert werden.
+- Futuristische, responsive Oberfläche
+- Chat-Oberfläche mit bewusst begrenzten lokalen Antworten (Datum, Uhrzeit, Anzahl Notizen/Aufgaben)
+- Browser-Sprachausgabe mit Auswahl einer verfügbaren Systemstimme
+- Optionale Spracheingabe über die Web Speech API (Browser-/Geräteabhängig, kann Internet benötigen)
+- Profil und manuelle Sprachwahl Deutsch / Englisch (UK)
+- Lokale Notizen und Aufgabenlisten über `localStorage`
+- Bestätigungsdialog vor dem Löschen lokaler Einträge
+- PWA-Grundgerüst und Service Worker für App-Shell-Caching
+- Verbindungsstatus und Offline-Hinweise
+
+## Noch NICHT implementiert
+
+Diese Punkte sind Projektziele, keine bereits verfügbaren Funktionen:
+
+- Kein echtes KI-Sprachmodell / kein Ollama-Backend
+- Keine garantierte Offline-Spracherkennung
+- Kein dauerhaftes „Hey JARVIS“ im Hintergrund
+- Keine geräteübergreifende Synchronisierung
+- Keine echte Windows-Steuerung oder Dateiverwaltung
+- Keine nativen Android-/iOS-Apps
+- Keine automatische PC-zu-Handy-KI-Übergabe
+- Keine echte Film-Originalstimme oder geklonte Stimme
+
+Die Sprachausgabe verwendet eine auf dem Gerät verfügbare Systemstimme. Die gewünschte britisch-elegante, ruhige, eigenständige JARVIS-Stimme muss später durch eine passende lizenzierte Stimme umgesetzt werden. Die Originalstimme aus den Marvel-Filmen wird nicht kopiert.
+
+## Lokal testen
+
+1. ZIP entpacken.
+2. `index.html` in einem aktuellen Browser öffnen.
+3. Für Service Worker und installierbare PWA-Funktionen über HTTPS oder einen lokalen Entwicklungsserver öffnen.
+
+Optional mit Node.js:
+```bash
+npx serve .
+```
+Dann die angezeigte lokale Adresse im Browser öffnen.
 
 ## Auf GitHub Pages veröffentlichen
-1. Öffne dein Repository `jarvis-assistant`.
-2. Lade die Dateien aus diesem ZIP in den Hauptordner hoch.
-3. Wenn GitHub fragt, bestätige das Ersetzen der vorhandenen Dateien.
-4. Öffne **Settings → Pages** und prüfe, dass `main` und `/(root)` eingestellt sind.
-5. Öffne die angezeigte Pages-Adresse.
 
-## Lokaler Test
-Du kannst `index.html` testweise im Browser öffnen. Für Service Worker/PWA-Funktionen ist HTTPS (z. B. GitHub Pages) erforderlich.
+1. Repository auf GitHub öffnen.
+2. Dateien und Ordner aus diesem Projekt in den Repository-Hauptordner hochladen.
+3. Änderungen committen.
+4. Unter **Settings → Pages** `Deploy from a branch` wählen.
+5. Branch `main` und Ordner `/(root)` einstellen.
+6. Die von GitHub angezeigte Pages-Adresse öffnen.
 
-## Geplante Architektur
-1. Frontend (dieses Projekt)
-2. Sicheres Backend für Online-KI (API-Schlüssel nur serverseitig)
-3. Native Hintergrundkomponente für Wake Word und lokale Spracherkennung
-4. Lokale KI-Laufzeit für Offline-Antworten
-5. Benutzerprofile und Berechtigungen
+## Empfohlene spätere Architektur
+
+- **Frontend/PWA:** gemeinsame Oberfläche für Browser und installierbare Web-App.
+- **Windows-Desktop:** Electron oder eine vergleichbare Desktop-Hülle.
+- **Lokale KI:** Ollama auf dem Desktop-PC; Modellwahl abhängig von RAM, CPU/GPU und Lizenz.
+- **Backend:** lokaler Dienst mit Authentifizierung; keine geheimen API-Schlüssel im Frontend.
+- **Fernzugriff:** privates VPN wie Tailscale, PC muss eingeschaltet und online sein.
+- **Offline-Mobilbetrieb:** lokale Gerätefunktionen und optional ein geeignetes kleines Modell; abhängig von Geräteleistung und Speicher.
+- **Sprache:** separate Offline-STT/TTS-Komponenten; Wakeword nur dort, wo Betriebssystem und Energiebedarf es zulassen.
+- **Synchronisierung:** später verschlüsselt, mit Konfliktbehandlung und klarer Gerätefreigabe.
+
+## Sicherheit
+
+- Niemals Passwörter, private Schlüssel oder API-Tokens in dieses öffentliche Repository committen.
+- `localStorage` ist nicht verschlüsselt und nur für nicht sensible Prototypdaten gedacht.
+- Kritische Aktionen müssen im späteren Backend erneut autorisiert werden; ein Frontend-Dialog allein ist keine Sicherheitsgrenze.
+- Datei-, System- und Nachrichtenaktionen benötigen explizite Berechtigungen und server-/geräte-seitige Prüfungen.
+
+## Kosten und Grenzen
+
+Die Oberfläche und lokale Grundfunktionen können kostenlos betrieben werden. Ein vollständig unbegrenzter, leistungsfähiger Online-KI-Dienst ohne Kosten ist nicht garantiert. Lokale KI vermeidet API-Gebühren, benötigt aber geeignete Hardware und Strom.
