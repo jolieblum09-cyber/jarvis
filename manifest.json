@@ -1,0 +1,10 @@
+{
+  "name": "JARVIS ULTIMATE",
+  "short_name": "JARVIS",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#06101c",
+  "theme_color": "#07111f",
+  "description": "Persönlicher KI-Assistent – Projekt in Entwicklung",
+  "icons": []
+}

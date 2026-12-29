@@ -1,27 +1,37 @@
-# JARVIS – GitHub Pages Edition
+# JARVIS ULTIMATE – erste GitHub-Version
 
-Diese Version läuft ausschließlich als statische Website auf GitHub Pages. Du brauchst weder Python noch eine lokale Installation oder einen Server.
+Diese Version ist ein **Frontend-Prototyp** für das JARVIS-Projekt. Sie enthält:
+- futuristische Oberfläche
+- Texteingabe und einfache lokale Antworten (Datum, Uhrzeit, Begrüßung)
+- Browser-Sprachausgabe
+- optionale Spracheingabe über die Browser-Spracherkennung
+- manuelle Sprachwahl Deutsch/Englisch
+- Profil-Einstellungen für persönliche Anrede und Du/Sie
+- PWA-Grundgerüst für installierbare Web-App-Funktionen
 
-## Enthalten
-- Futuristisches responsives Dashboard
-- Chat-Oberfläche mit fest eingebauten Befehlen
-- Browser-Spracherkennung (Chrome/Edge, Mikrofonfreigabe erforderlich)
-- Deutsche Sprachausgabe; wählt eine männlich klingende deutsche Stimme, falls im Browser verfügbar
-- Uhrzeit, Datum, Websuche, Google und YouTube
+## Wichtig: Was diese Version noch NICHT kann
+- Keine echte ChatGPT-/LLM-Intelligenz: Es gibt noch kein KI-Backend.
+- Kein verlässliches „Hey JARVIS“ im Hintergrund.
+- Keine garantierte Offline-Spracherkennung. Die Web Speech API ist browser- und geräteabhängig und nutzt häufig Online-Dienste.
+- Keine vollwertige lokale Offline-KI.
+- Noch keine echten getrennten Konten/Benutzerprofile zwischen Geräten.
+- Keine Windows-Steuerung.
 
-## Auf GitHub veröffentlichen – nur mit dem Browser
+Diese Funktionen werden in weiteren Entwicklungsstufen ergänzt. API-Schlüssel dürfen niemals in `script.js` oder anderen öffentlich veröffentlichten GitHub-Dateien gespeichert werden.
 
-1. Melde dich bei [GitHub](https://github.com/) an und erstelle ein neues Repository, z. B. `jarvis-assistant`.
-2. Lade `index.html`, `style.css`, `script.js` und `README.md` in das Stammverzeichnis des Repositories hoch.
-3. Öffne im Repository **Settings → Pages**.
-4. Unter **Build and deployment** wähle **Deploy from a branch**.
-5. Wähle den Branch `main` und den Ordner `/(root)`, dann **Save**.
-6. Warte auf die Veröffentlichung. Die Website-Adresse erscheint im Pages-Bereich, normalerweise `https://DEIN-NUTZERNAME.github.io/jarvis-assistant/`.
+## Auf GitHub Pages veröffentlichen
+1. Öffne dein Repository `jarvis-assistant`.
+2. Lade die Dateien aus diesem ZIP in den Hauptordner hoch.
+3. Wenn GitHub fragt, bestätige das Ersetzen der vorhandenen Dateien.
+4. Öffne **Settings → Pages** und prüfe, dass `main` und `/(root)` eingestellt sind.
+5. Öffne die angezeigte Pages-Adresse.
 
-Offizielle Anleitung: https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site
+## Lokaler Test
+Du kannst `index.html` testweise im Browser öffnen. Für Service Worker/PWA-Funktionen ist HTTPS (z. B. GitHub Pages) erforderlich.
 
-## Wichtig: Grenzen von GitHub Pages
-
-GitHub Pages hostet statische Dateien. Es führt keinen Python-/Node-Server aus und kann keine privaten API-Schlüssel geheim halten. Deshalb bietet diese reine GitHub-Version integrierte Browser-Befehle, aber kein vollwertiges ChatGPT-Gehirn und keine Fernsteuerung deines Windows-PCs. Ein KI-Modell lässt sich ergänzen, wenn du einen separaten Backend-Dienst mit geschütztem API-Schlüssel verwendest.
-
-Die Spracherkennung nutzt die Web Speech API und ist browserabhängig. Chrome oder Edge werden empfohlen. Die männliche Stimme ist nicht garantiert; die verfügbaren Stimmen kommen vom Browser/Betriebssystem.
+## Geplante Architektur
+1. Frontend (dieses Projekt)
+2. Sicheres Backend für Online-KI (API-Schlüssel nur serverseitig)
+3. Native Hintergrundkomponente für Wake Word und lokale Spracherkennung
+4. Lokale KI-Laufzeit für Offline-Antworten
+5. Benutzerprofile und Berechtigungen
